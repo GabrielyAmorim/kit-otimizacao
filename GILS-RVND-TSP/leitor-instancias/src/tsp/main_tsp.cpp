@@ -37,10 +37,14 @@ int main(int argc, char** argv){
     cout << "Melhor solucao encontrada: 0 -> ";
 
     for (int i = 0; i < bestSolution.sequence.size(); i++){
-        cout << bestSolution.sequence[i] << " -> ";
+        cout << bestSolution.sequence[i];
+
+        if(i < bestSolution.sequence.size() - 1){
+        cout << " -> ";
+        }
     }
 
-    cout << bestSolution.sequence[0] << " -> 0" << endl;
+    cout << endl;
 
     cout << "Custo da melhor solucao: " << bestSolution.cost << endl;
 
