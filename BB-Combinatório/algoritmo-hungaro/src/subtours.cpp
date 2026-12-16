@@ -2,16 +2,16 @@
 
 using namespace std;
 
-vector<vector<int>> detectSubtours(hungarian_problem_t *p) {
+vector<vector<int>> detectSubtours(hungarian_problem_t *p){
 
     int n = p->num_rows;
 
     vector<int> proximo(n);
     vector<int> visitado(n, 0);
 
-    for (int i = 0; i < n; i++) {
-        for (int j = 0; j < n; j++) {
-            if (p->assignment[i][j] == HUNGARIAN_ASSIGNED) {
+    for (int i = 0; i < n; i++){
+        for (int j = 0; j < n; j++){
+            if (p->assignment[i][j] == HUNGARIAN_ASSIGNED){
                 proximo[i] = j;
             }
         }

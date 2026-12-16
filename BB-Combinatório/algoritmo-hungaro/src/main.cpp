@@ -1,8 +1,10 @@
 #include <iostream>
-using namespace std;
 
 #include "Data.h"
 #include "hungarian.h"
+#include "subtours.h"
+
+using namespace std;
 
 int main(int argc, char** argv) {
 
@@ -28,6 +30,25 @@ int main(int argc, char** argv) {
 
 	cout << "Assignment" << endl;
 	hungarian_print_assignment(&p);
+
+	vector<vector<int>> subtours = detectSubtours(&p);
+
+	cout << "\nSubtours encontrados:" << endl;
+
+	for(int i = 0; i < subtours.size(); i++){
+    	for(int j = 0; j < subtours[i].size(); j++){
+        	cout << subtours[i][j] << " ";
+    	}
+    	cout << endl;
+	}
+
+	int menor = findSmallestSubtour(subtours);
+
+	cout << "\nMenor subtour: ";
+	for(int i = 0; i < subtours[menor].size(); i++){
+    	cout << subtours[menor][i] << " ";
+	}
+	cout << endl;
 
 	hungarian_free(&p);
 	for (int i = 0; i < n; i++) delete [] cost[i];
