@@ -5,7 +5,7 @@
 #include <utility>
 
 struct Node{
-    std::vector<pair<int, int>> forbidden_arcs;
+    std::vector<std::pair<int, int>> forbidden_arcs;
     std::vector<std::vector<int>> subtour;
     double lower_bound; // custo total da solucao do algoritmo hungaro
     int chosen; // indice do menor subtour

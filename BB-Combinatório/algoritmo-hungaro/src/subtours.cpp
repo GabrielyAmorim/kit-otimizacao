@@ -11,7 +11,7 @@ vector<vector<int>> detectSubtours(hungarian_problem_t *p){
 
     for (int i = 0; i < n; i++){
         for (int j = 0; j < n; j++){
-            if (p->assignment[i][j] == HUNGARIAN_ASSIGNED){
+            if(p->assignment[i][j] == HUNGARIAN_ASSIGNED){
                 proximo[i] = j;
             }
         }
