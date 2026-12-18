@@ -41,18 +41,23 @@ int main(int argc, char** argv) {
 	while(!tree.empty()){
     	Node node = tree.front();
 
-    	// Explorar o nó selecionado
-		cout << "\nExplorando no:" << endl;
-    	cout << "Lower Bound: " << node.lower_bound << endl;
+    	if(!node.feasible){
+			vector<int> menorSubtour = node.subtours[node.choosen];
 
-    	cout << "Subtours:" << endl;
+			for(int i = 0; i < menorSubtour.size() - 1; i++){
+				Node child;
 
-    	for(int i = 0; i < node.subtour.size(); i++){
-        	for(int j = 0; j < node.subtour[i].size(); j++){
-            	cout << node.subtour[i][j] << " ";
-        	}
-        	cout << endl;
-    	}
+				child.forbidden_arcs = node.forbidden_arcs;
+				pair <int, int> forbidden_arc = {menorSubtour[i], menorSubtour[i + 1]};
+
+				child.forbidden_arcs.push_back(forbidden_arc);
+
+				solveHungarian(child, data);
+
+				tree.push_back(child);
+
+			}
+		}
 
     	tree.pop_front();
 	}
